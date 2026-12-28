@@ -57,11 +57,11 @@ section{padding:clamp(64px,8vw,112px) 0}
 .hero{position:relative;background:var(--sky);padding:clamp(96px,13vh,140px) 0 0;overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(290px,33vw,430px));gap:clamp(28px,5vw,80px);align-items:end}
-.txt{align-self:center;padding-bottom:clamp(40px,7vh,90px)}
+.txt{align-self:center;padding-bottom:clamp(30px,5vh,64px)}
 .hero h1{font-size:clamp(64px,11.5vw,156px);line-height:.88;letter-spacing:-.05em;font-weight:320;cursor:default;user-select:none;margin-left:-.04em}
 .hero h1 .ln{display:block}
 .hero h1 .ln span{display:inline-block;transition:transform .25s var(--ease)}
-.hero .lede{font-size:clamp(18px,1.65vw,21px);line-height:1.5;max-width:44ch;margin:30px 0 34px;color:#2c2766}
+.hero .lede{font-size:clamp(18px,1.65vw,21px);line-height:1.5;max-width:44ch;margin:26px 0 28px;color:#2c2766}
 .hero .lede b{color:var(--ink);font-weight:650}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;transition:background .25s,color .25s,box-shadow .25s;white-space:nowrap}
@@ -69,6 +69,8 @@ section{padding:clamp(64px,8vw,112px) 0}
 .btn.p:hover{background:var(--sun);color:var(--ink);box-shadow:0 14px 30px rgba(23,18,77,.2)}
 .btn.g{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn.g:hover{background:#fff}
+.asktop{margin-top:12px}.btn.wh{background:#fff;padding:0 22px}.btn.wh:hover{background:var(--sun);box-shadow:0 14px 30px rgba(23,18,77,.16)}
+@media(max-width:480px){.cta{gap:10px}.asktop{margin-top:10px}.btn.wh{padding:0 18px}}
 /* portrait: a marigold arch with him standing in front of it, hair breaking the top edge */
 .me-pic{position:relative;margin:0;aspect-ratio:806/1006;cursor:default}
 .arch{position:absolute;inset:11% 0 0;border-radius:999px 999px 0 0;background:var(--sun);box-shadow:0 0 0 22px rgba(255,255,255,.55),0 0 0 50px rgba(255,255,255,.3);transition:box-shadow .7s var(--ease)}
@@ -96,6 +98,11 @@ section{padding:clamp(64px,8vw,112px) 0}
         <a class="btn p mag" href="#writing">Read my writing</a>
         <a class="btn g mag" href="#contact">Say hello</a>
       </div>
+      <div class="cta asktop">
+        <a class="btn wh mag" data-mail href="mailto:aryansh.iitkgp@gmail.com">Pitch me your startup</a>
+        <a class="btn wh mag" data-mail href="mailto:aryansh.iitkgp@gmail.com">Ask for a referral</a>
+        <a class="btn wh mag" data-mail href="mailto:aryansh.iitkgp@gmail.com">General guidance</a>
+      </div>
     </div>
     <figure class="me-pic" id="pic">
       <div class="arch"></div>
@@ -112,18 +119,24 @@ section{padding:clamp(64px,8vw,112px) 0}
 .box.dk{background:var(--deep);color:#fff}
 .list{list-style:none;margin:0;padding:0}
 .list li+li{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;align-items:center;padding:13px 10px;margin:0 -10px;border-radius:14px;text-decoration:none;transition:background .25s,color .25s,padding .3s var(--ease)}
+.list a{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 112px;gap:14px;align-items:center;padding:13px 10px;margin:0 -10px;border-radius:14px;text-decoration:none;transition:background .25s,color .25s,padding .3s var(--ease)}
 .list a:hover{background:var(--sun);color:var(--ink);padding-left:20px}
+.list .no{font:400 30px/1 var(--serif);letter-spacing:-.04em;color:var(--blue);font-variant-numeric:lining-nums;transition:color .25s}
+.dk .list .no{color:var(--sun)}
+.list a:hover .no,.list li:target .no{color:var(--ink)}
+/* a link ending in #7 opens the page at piece 7 and lights it up */
+.list li{scroll-margin-top:32vh}
+.list li:target a{background:var(--sun);color:var(--ink)}
 .list strong{display:block;font-weight:600;font-size:15.5px;line-height:1.32}
 .list small{display:block;font-size:13.5px;opacity:.72;margin-top:3px}
 .badge{height:54px;border-radius:10px;background:#fff;display:grid;place-items:center;padding:7px 11px;transition:transform .35s var(--ease)}
 .badge img{max-width:100%;max-height:40px;width:auto;height:auto;display:block}
 .badge img.wide{max-height:22px}
 .badge.full{padding:0;overflow:hidden}.badge.full img{width:100%;height:100%;max-height:none;object-fit:cover}
-.list a.plain{grid-template-columns:minmax(0,1fr) 30px}.list a.plain i{font:500 20px/1 var(--sans);text-align:right;opacity:.45;transition:transform .35s var(--ease),opacity .25s}.list a.plain:hover i{opacity:1;transform:translate(3px,-3px)}
+.list a.plain{grid-template-columns:34px minmax(0,1fr) 30px}.list a.plain i{font:500 20px/1 var(--sans);text-align:right;opacity:.45;transition:transform .35s var(--ease),opacity .25s}.list a.plain:hover i{opacity:1;transform:translate(3px,-3px)}
 .list a:hover .badge{transform:scale(1.07) rotate(-1.5deg)}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
-@media(max-width:480px){.list a:not(.plain){grid-template-columns:minmax(0,1fr) 84px;gap:12px}}
+@media(max-width:480px){.list a,.list a.plain{gap:10px}.list a:not(.plain){grid-template-columns:30px minmax(0,1fr) 84px}}
 </style>
 <section id="writing">
   <div class="w">
@@ -384,23 +397,24 @@ const strip=[['bcg','sq'],['kgp','tall'],['columbia','sq'],['harvard','tall'],['
 const one=strip.map(([k,c])=>`<div class="logo" title="${esc(NAMES[k])}"><img class="${c}" src="logos/${k}.webp" alt="${esc(NAMES[k])}"></div>`).join('');
 $('track').innerHTML=one+one.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');
 
-/* writing: publisher logo on the right of every row */
-const row=([t,s,k,u])=>`<li><a${k?'':' class="plain"'} href="${esc(u)}" target="_blank" rel="noopener"><div><strong>${esc(t)}</strong><small>${esc(s)}</small></div>${k?`<span class="badge${k==='tsa'?' full':''}">${img(k)}</span>`:'<i aria-hidden="true">↗</i>'}</a></li>`;
+/* writing: a number on the left, the publisher's logo on the right. The numbers are one series across both lists and are
+   shared with people, so never renumber a piece: give a new one the next free number (13, 14...) wherever it sits */
+const row=([n,t,s,k,u])=>`<li id="${n}"><a${k?'':' class="plain"'} href="${esc(u)}" target="_blank" rel="noopener"><span class="no">${n}</span><div><strong>${esc(t)}</strong><small>${esc(s)}</small></div>${k?`<span class="badge${k==='tsa'?' full':''}">${img(k)}</span>`:'<i aria-hidden="true">↗</i>'}</a></li>`;
 $('ops').innerHTML=[
- ["Is grey market premium becoming a valuation trap for retail investors?","The Hindu BusinessLine, 2026","hbl","https://www.thehindubusinessline.com/opinion/is-grey-market-premium-becoming-a-valuation-trap-for-retail-investors/article70726589.ece"],
- ["Are too many IPOs a signal of a maturing market?","The Hindu BusinessLine, 2025","hbl","https://www.thehindubusinessline.com/opinion/are-too-many-ipos-a-signal-ofmaturing-market/article70408307.ece"],
- ["AI in India's food processing industry","Invest India","investindia","https://www.investindia.gov.in/team-india-blogs/artificial-intelligence-food-processing-industry-india"],
- ["Exchange diaries: Harvard Business School","International Relations Cell, IIT Kharagpur","irc","https://international.iitkgp.ac.in/exc_diaries/outbound_diaries/2021/aryansh-singh/"],
- ["Spotlight: Aryansh Singh","Branding and Relations Cell, IIT Kharagpur","barc","https://medium.com/@barc_31639/spotlight-mr-aryansh-singh-da92ed73ffaf"],
- ["Know your VP candidate","The Scholars' Avenue, IIT Kharagpur","tsa","https://medium.com/the-scholars-avenue/know-your-vp-candidate-aryansh-singh-e682010ac31b"]
+ [1,"Is grey market premium becoming a valuation trap for retail investors?","The Hindu BusinessLine, 2026","hbl","https://www.thehindubusinessline.com/opinion/is-grey-market-premium-becoming-a-valuation-trap-for-retail-investors/article70726589.ece"],
+ [2,"Are too many IPOs a signal of a maturing market?","The Hindu BusinessLine, 2025","hbl","https://www.thehindubusinessline.com/opinion/are-too-many-ipos-a-signal-ofmaturing-market/article70408307.ece"],
+ [3,"AI in India's food processing industry","Invest India","investindia","https://www.investindia.gov.in/team-india-blogs/artificial-intelligence-food-processing-industry-india"],
+ [4,"Exchange diaries: Harvard Business School","International Relations Cell, IIT Kharagpur","irc","https://international.iitkgp.ac.in/exc_diaries/outbound_diaries/2021/aryansh-singh/"],
+ [5,"Spotlight: Aryansh Singh","Branding and Relations Cell, IIT Kharagpur","barc","https://medium.com/@barc_31639/spotlight-mr-aryansh-singh-da92ed73ffaf"],
+ [6,"Know your VP candidate","The Scholars' Avenue, IIT Kharagpur","tsa","https://medium.com/the-scholars-avenue/know-your-vp-candidate-aryansh-singh-e682010ac31b"]
 ].map(row).join('');
 $('guides').innerHTML=[
- ["Deferred MBA: everything you need to know","MBA admissions","","https://medium.com/@aryansh.singh/everything-you-need-to-know-for-the-deferred-mba-process-edcde88dba2b"],
- ["How I prepared for consulting interviews at BCG","Consulting","","https://medium.com/@aryansh.singh/the-internship-chronicles-how-i-got-into-the-boston-consulting-group-bcg-61f21aca231d"],
- ["Placement interview preparation pointers","Campus placements","","https://medium.com/@aryansh.singh/placement-interviews-preparation-pointer-3346b9c3c638"],
- ["A comprehensive guide to off-campus internships","Internships","","https://medium.com/@aryansh.singh/a-comprehensive-guide-to-off-campus-internship-processes-d20b0d729c66"],
- ["How to approach a research internship","Cover letter template","","https://docs.google.com/document/d/1ZLj6oN-MZG3vaV0OcG6i_-_hqo9buBaQMQAcG4Tpypc/edit?usp=sharing"],
- ["An introduction to venture capital","For students and young professionals","","https://medium.com/@aryansh.singh/venture-capital-who-dis-5a2e97e4743d"]
+ [7,"Deferred MBA: everything you need to know","MBA admissions","","https://medium.com/@aryansh.singh/everything-you-need-to-know-for-the-deferred-mba-process-edcde88dba2b"],
+ [8,"How I prepared for consulting interviews at BCG","Consulting","","https://medium.com/@aryansh.singh/the-internship-chronicles-how-i-got-into-the-boston-consulting-group-bcg-61f21aca231d"],
+ [9,"Placement interview preparation pointers","Campus placements","","https://medium.com/@aryansh.singh/placement-interviews-preparation-pointer-3346b9c3c638"],
+ [10,"A comprehensive guide to off-campus internships","Internships","","https://medium.com/@aryansh.singh/a-comprehensive-guide-to-off-campus-internship-processes-d20b0d729c66"],
+ [11,"How to approach a research internship","Cover letter template","","https://docs.google.com/document/d/1ZLj6oN-MZG3vaV0OcG6i_-_hqo9buBaQMQAcG4Tpypc/edit?usp=sharing"],
+ [12,"An introduction to venture capital","For students and young professionals","","https://medium.com/@aryansh.singh/venture-capital-who-dis-5a2e97e4743d"]
 ].map(row).join('');
 /* look-backs: the cover photo of each year's post */
 $('years').innerHTML=[
@@ -479,6 +493,18 @@ const where=()=>{wait=0;const y=innerHeight*.4;const at=scrollY+innerHeight>=doc
 addEventListener('scroll',()=>{if(!wait)wait=requestAnimationFrame(where)},{passive:true});addEventListener('resize',where);where();
 links.forEach(a=>a.addEventListener('mouseenter',()=>place(a)));$('links').addEventListener('mouseleave',()=>place(cur));
 
+/* The map and the sports panel run by themselves while on screen, so people see that they move. One plays at a time: the one
+   more in view. Hovering, tapping or tabbing to a name takes over, and the tour picks up again shortly after */
+const tours=[],seen=e=>{const r=e.getBoundingClientRect();return r.height?Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/Math.min(r.height,innerHeight):0};
+window.tour=o=>{if(!calm)tours.push({...o,i:0,due:0})};
+setInterval(()=>{if(document.hidden)return;const now=performance.now(),v=tours.map(o=>seen(o.el)),best=Math.max(...v);
+ tours.forEach((o,j)=>{if(!v[j]){if(o.due||o.busy()){o.due=0;o.i=0;o.reset()}return}
+  if(v[j]<.55||v[j]<best){if(o.due)o.due=now+700;return}
+  if(o.busy()){o.due=now+2600;return}
+  if(!o.due){o.due=now+o.first;return}
+  if(now>=o.due){const k=o.steps[o.i++%o.steps.length];o.go(k);o.due=now+o.stay(k)}})},150);
+const real=e=>e.pointerType!=='touch'&&(e.movementX||e.movementY);
+
 /* travel map: hover or tap a country to fly there */
 const M=window.MAP;
 if(M){
@@ -486,17 +512,20 @@ if(M){
  const arc=([x,y])=>{const[a,b]=home,d=Math.hypot(x-a,y-b);return `M${a} ${b}Q${(a+x)/2} ${Math.min(b,y)-d*.28} ${x} ${y}`};
  z.innerHTML=`<path class="land" d="${M.land}"/>`+M.c.map((c,i)=>`<path class="ct" data-i="${i}" d="${c.d}"><title>${esc(c.n)}</title></path>`).join('')+`<g class="arcs">${M.c.slice(1).map((c,i)=>`<path pathLength="1" style="transition-delay:${i*70}ms" d="${arc(c.p)}"/>`).join('')}</g>`;
  $('chips').innerHTML=M.c.map((c,i)=>{const p=Math.max(c.b[2],c.b[3])*.04;return `<button type="button" data-i="${i}"><svg viewBox="${c.b[0]-p} ${c.b[1]-p} ${c.b[2]+2*p} ${c.b[3]+2*p}" aria-hidden="true"><path d="${c.d}"/></svg>${esc(c.n)}</button>`}).join('');
- const cts=[...z.querySelectorAll('.ct')],btns=[...$('chips').children];let t=0,held=-1;
- const go=i=>{clearTimeout(t);cts.forEach((c,j)=>c.classList.toggle('on',j===i));btns.forEach((b,j)=>b.classList.toggle('on',j===i));if(i<0){map.classList.remove('z');z.style.transform='';return}
+ const cts=[...z.querySelectorAll('.ct')],btns=[...$('chips').children],box=$('chips');let t=0,held=-1,mine=false,now=-1;
+ const go=i=>{clearTimeout(t);now=i;cts.forEach((c,j)=>c.classList.toggle('on',j===i));btns.forEach((b,j)=>b.classList.toggle('on',j===i));if(i<0){map.classList.remove('z');z.style.transform='';return}
   const c=M.c[i],k=Math.max(1.4,Math.min(VB[2]*.5/c.b[2],VB[3]*.52/c.b[3],22)),X=c.b[0]+c.b[2]/2,Y=c.b[1]+c.b[3]/2;map.classList.add('z');z.style.transform=`translate(${VB[0]+VB[2]/2-X*k}px,${VB[1]+VB[3]/2-Y*k}px) scale(${k})`;$('cap').innerHTML=esc(c.n)};
  const pick=i=>{held=held===i?-1:i;go(held)};
- btns.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));if(fine)b.addEventListener('mouseenter',()=>{clearTimeout(t);t=setTimeout(()=>go(i),110)})});
- if(fine)$('chips').addEventListener('mouseleave',()=>{clearTimeout(t);t=setTimeout(()=>go(held),250)});
+ const say=a=>$('cap').setAttribute('aria-live',a?'off':'polite');
+ btns.forEach((b,i)=>{b.addEventListener('click',()=>{say(0);pick(i)});if(fine)b.addEventListener('pointermove',e=>{if(!real(e))return;mine=true;say(0);if(now!==i&&b.dataset.w!=='1'){btns.forEach(x=>delete x.dataset.w);b.dataset.w='1';clearTimeout(t);t=setTimeout(()=>{delete b.dataset.w;go(i)},110)}})});
+ if(fine)box.addEventListener('mouseleave',()=>{if(!mine)return;mine=false;btns.forEach(x=>delete x.dataset.w);clearTimeout(t);t=setTimeout(()=>go(held),250)});
  $('world').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!==undefined)pick(+i);else{held=-1;go(-1)}});
+ /* four countries, then back out to the whole map */
+ tour({el:$('world'),first:2600,steps:M.c.flatMap((c,i)=>i%4===3||i===M.c.length-1?[i,-1]:[i]),stay:k=>k<0?2600:2300,go:k=>{say(1);go(k)},busy:()=>mine||held>=0||!!box.querySelector(':focus-visible'),reset:()=>{held=-1;go(-1)}});
  const see=new IntersectionObserver(es=>{if(es[0].isIntersecting){map.classList.add('in');see.disconnect()}},{threshold:.25});see.observe(map);
 }
 }
 </script>
-<script src="sports.js"></script>
+<script src="sports.js?v=2"></script>
 </body>
 </html>
